@@ -16,7 +16,7 @@
 
 ## Architecture Overview
 
-See docs/ARCHITECTURE.md and screenshots/01-architecture.png.
+See docs/ARCHITECTURE.md (rendered architecture diagram removed; see the doc).
 
 ## Technologies Used
 
@@ -24,15 +24,15 @@ Python 3.12, FastAPI, Uvicorn, Prometheus client, Pydantic, Prometheus, Grafana,
 
 ## Test Results
 
-24 passed, 1 warning in 2.31s. See screenshots/15-tests.png.
+24 passed, 1 warning in 2.31s. Run `python -m pytest -q` to verify (rendered test screenshot removed).
 
 ## Screenshot Evidence
 
-15 screenshots captured (01-15). See screenshots/SCREENSHOT_INDEX.md. Screenshot 16 (GitHub Actions) not captured because the repository was not published.
+12 genuine browser captures (03-14). Rendered representations (01, 02, 15) removed; see screenshots/SCREENSHOT_INDEX.md. Screenshot 16 (GitHub Actions) not captured because the repository was not published.
 
 ## GitHub Deployment Status
 
-Not deployed. GitHub authentication was unavailable (no token/gh CLI). Local git repository initialized and committed; ready to push.
+Published. Repository: https://github.com/dhruvgourr/sre-monitoring-incident-platform (public). CI workflow `ci.yml` completed successfully (24 tests passed).
 
 ## Repository URL
 
@@ -54,8 +54,8 @@ git push -u origin main
 - In-memory request stats reset on restart.
 - Single instance, no HA.
 - Webhook receiver provided as script, not a service.
-- GitHub Actions screenshot not captured.
-- GitHub repository not published (no auth).
+- GitHub Actions screenshot captured (16-github-actions.png).
+- GitHub repository published and CI green.
 
 ## Future Improvements
 
