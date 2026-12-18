@@ -1,0 +1,68 @@
+groups:
+  - name: sre-application-alerts
+    interval: 15s
+    rules:
+      - alert: ApplicationDown
+        expr: up{job="sre-app"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Application is down"
+          description: "The FastAPI application has been unreachable for more than 1 minute."
+          impact: "Users cannot access the service."
+          metric: "up{job=\"sre-app\"}"
+          remediation: "Check container status with 'docker compose ps' and application logs with 'docker compose logs app'."
+
+      - alert: ApplicationNotReady
+        expr: application_ready == 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Application is not ready"
+          description: "The readiness check reports the application is not ready."
+          impact: "Traffic may be failing or the app is still starting."
+          metric: "application_ready"
+          remediation: "Inspect /readyz and application logs."
+
+      - alert: HighHTTPErrorRate
+        expr: |
+          (
+            sum(rate(http_requests_total{status_code=~"5.."}[5m]))
+            /
+            sum(rate(http_requests_total[5m]))
+          ) * 100 > 5
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "High HTTP 5xx error rate"
+          description: "More than 5% of requests are returning 5xx errors over the last 5 minutes."
+          impact: "Users are experiencing server errors."
+          metric: "http_requests_total{status_code=~\"5..\"}"
+          remediation: "Check application logs, recent deployments, and downstream dependencies."
+
+      - alert: HighRequestLatency
+        expr: histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[5m])) by (le)) > 0.5
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High request latency (p95)"
+          description: "p95 request latency is above 500ms over the last 5 minutes."
+          impact: "Users experience slow responses."
+          metric: "http_request_duration_seconds"
+          remediation: "Profile slow endpoints, check resource usage, and review recent changes."
+
+      - alert: HighRequestVolume
+        expr: sum(rate(http_requests_total[5m])) > 50
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Unusually high request volume"
+          description: "Request rate exceeds 50 requests per second."
+          impact: "Possible traffic spike or abuse."
+          metric: "http_requests_total"
+          remediation: "Check traffic sources and consider rate limiting."
